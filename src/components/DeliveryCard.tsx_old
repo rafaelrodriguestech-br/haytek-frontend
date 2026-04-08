@@ -1,0 +1,39 @@
+import React from 'react';
+import { MdLocationPin } from 'react-icons/md';
+import type { Delivery } from '../services/api';
+
+interface Props {
+  delivery: Delivery;
+}
+
+export const DeliveryCard: React.FC<Props> = ({ delivery }) => {
+  return (
+    <div style={{ border: '1px solid #ddd', padding: '16px', marginBottom: '16px', borderRadius: '8px' }}>
+      
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <span>📅 {delivery.shippingDate}</span>
+        <span>🚚 {delivery.carrier}</span>
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center' }}>
+        <MdLocationPin />
+        <span>{delivery.address.city}</span>
+      </div>
+
+      <div>
+        Total de itens: {delivery.totalItems ?? '-'} | Caixas: {delivery.totalBoxes ?? '-'}
+      </div>
+
+      {delivery.boxes?.map((box, i) => (
+        <div key={i} style={{ marginTop: '10px' }}>
+          <strong>Caixa {box.type}</strong>
+          <div>Quantidade: {box.quantity}</div>
+          <div>Capacidade: {box.capacity}</div>
+          <div>Pedidos: {box.orders?.length || 0}</div>
+          <div>IDs: {box.orders?.join(', ') || 'Nenhum pedido'}</div>
+        </div>
+      ))}
+
+    </div>
+  );
+};
